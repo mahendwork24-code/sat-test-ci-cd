@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SkyWings - Flight Booking</title>
+<title>StayEase - Hotel Booking</title>
 
 <style>
 * {
@@ -15,12 +15,12 @@
 }
 
 body {
-    background: #f3f6fc;
-    color: #17243c;
+    background: #f5f7fb;
+    color: #1d2b45;
 }
 
 header {
-    background: #071d49;
+    background: #09264e;
     color: white;
     padding: 20px 8%;
     display: flex;
@@ -29,29 +29,28 @@ header {
 }
 
 .logo {
-    font-size: 26px;
+    color: #55d6c2;
+    font-size: 27px;
     font-weight: bold;
-    color: #55c7ff;
 }
 
 nav a {
-    color: white;
     text-decoration: none;
-    margin-left: 25px;
+    color: white;
+    margin-left: 22px;
 }
 
 .hero {
-    min-height: 410px;
-    padding: 65px 8%;
+    padding: 75px 8%;
     color: white;
     background:
-    linear-gradient(90deg, rgba(0,15,45,.85), rgba(0,0,0,.15)),
-    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600")
+    linear-gradient(90deg, #061c38dd, #061c3822),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600")
     center/cover;
 }
 
 .hero h1 {
-    font-size: 45px;
+    font-size: 44px;
     margin-bottom: 15px;
 }
 
@@ -59,164 +58,218 @@ nav a {
     font-size: 18px;
 }
 
-.booking {
+.search-box {
     background: white;
-    width: 84%;
-    margin: -65px auto 40px;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 8px 30px #0002;
+    width: 86%;
+    margin: -45px auto 45px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px #0002;
     position: relative;
 }
 
-.tabs {
-    display: flex;
-    gap: 25px;
-    margin-bottom: 25px;
-}
-
-.tabs label {
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.fields {
+.search-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 2fr 1fr 1fr 1fr;
     gap: 15px;
 }
 
 .field label {
     display: block;
-    font-weight: bold;
     margin-bottom: 9px;
+    font-weight: bold;
     font-size: 14px;
 }
 
 .field input, .field select {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border: 1px solid #d5dce8;
-    border-radius: 7px;
+    border-radius: 6px;
     outline: none;
     background: white;
 }
 
 .search-btn {
-    background: #087cf0;
+    width: 100%;
+    margin-top: 20px;
+    background: #087fba;
     color: white;
+    padding: 15px;
     border: none;
-    padding: 16px 35px;
     border-radius: 7px;
     font-size: 16px;
     cursor: pointer;
-    margin-top: 22px;
 }
 
 .search-btn:hover {
-    background: #005ac0;
+    background: #055c91;
 }
 
-.section {
-    padding: 25px 8% 55px;
+.container {
+    padding: 20px 8% 60px;
 }
 
-.section h2 {
+.container h2 {
     margin-bottom: 25px;
-    font-size: 27px;
 }
 
-.destinations {
+.hotels {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 25px;
 }
 
-.destination {
+.hotel-card {
     background: white;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px #0001;
+    box-shadow: 0 4px 18px #0001;
+    transition: .3s;
 }
 
-.destination img {
+.hotel-card:hover {
+    transform: translateY(-5px);
+}
+
+.hotel-card img {
     width: 100%;
-    height: 190px;
+    height: 210px;
     object-fit: cover;
 }
 
-.destination div {
-    padding: 18px;
+.hotel-info {
+    padding: 20px;
 }
 
-.destination p {
-    color: #68758b;
-    margin-top: 8px;
+.rating {
+    color: #e99b13;
+    margin: 10px 0;
 }
 
-#results {
-    padding: 20px 8% 50px;
+.location {
+    color: #77849a;
+    font-size: 14px;
 }
 
-.flight {
-    background: white;
-    padding: 22px;
-    border-radius: 12px;
-    margin-bottom: 15px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 3px 12px #0001;
-    gap: 15px;
-}
-
-.flight button {
-    background: #087cf0;
-    color: white;
-    border: 0;
-    padding: 12px 22px;
-    border-radius: 6px;
-    cursor: pointer;
+.hotel-info p {
+    margin-bottom: 12px;
 }
 
 .price {
-    color: #087cf0;
+    color: #087fba;
     font-size: 22px;
     font-weight: bold;
 }
 
-footer {
-    background: #071d49;
+.book-btn {
+    width: 100%;
+    margin-top: 15px;
+    background: #09264e;
     color: white;
-    text-align: center;
-    padding: 28px;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
-@media(max-width: 750px) {
+.book-btn:hover {
+    background: #087fba;
+}
+
+.no-results {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: white;
+    width: 450px;
+    max-width: 100%;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.modal-content h2 {
+    margin-bottom: 20px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.confirm-btn {
+    width: 100%;
+    padding: 14px;
+    background: #087fba;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.confirmation {
+    display: none;
+    text-align: center;
+    padding: 20px;
+    background: #e8fff4;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+footer {
+    background: #09264e;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+@media(max-width: 850px) {
+    .hotels {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .search-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
     header {
         flex-direction: column;
         gap: 15px;
     }
-
     nav a {
-        margin: 0 7px;
+        margin: 0 5px;
     }
-
     .hero h1 {
         font-size: 32px;
     }
-
-    .fields, .destinations {
+    .hotels, .search-grid {
         grid-template-columns: 1fr;
-    }
-
-    .booking {
-        width: 94%;
-        padding: 20px;
-    }
-
-    .flight {
-        flex-wrap: wrap;
     }
 }
 </style>
@@ -225,235 +278,326 @@ footer {
 <body>
 
 <header>
-    <div class="logo">✈ SkyWings</div>
+    <div class="logo">🏨 StayEase</div>
     <nav>
         <a href="#">Home</a>
-        <a href="#booking">Book Flight</a>
-        <a href="#destinations">Destinations</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#booking">Book Room</a>
         <a href="#footer">Contact</a>
     </nav>
 </header>
 
 <section class="hero">
-    <h1>Explore The World With Us</h1>
-    <p>Discover amazing destinations and book your next adventure.</p>
+    <h1>Find Your Perfect Stay</h1>
+    <p>Discover beautiful hotels, comfortable rooms and unforgettable experiences.</p>
 </section>
 
-<section class="booking" id="booking">
+<section class="search-box" id="booking">
 
-    <div class="tabs">
-        <label><input type="radio" name="trip" value="oneway" checked> One Way</label>
-        <label><input type="radio" name="trip" value="round"> Round Trip</label>
-    </div>
-
-    <div class="fields">
+    <div class="search-grid">
 
         <div class="field">
-            <label>From</label>
-            <select id="from">
-                <option value="Mumbai">Mumbai (BOM)</option>
-                <option value="Delhi">Delhi (DEL)</option>
-                <option value="Bangalore">Bangalore (BLR)</option>
-                <option value="Pune">Pune (PNQ)</option>
-                <option value="Hyderabad">Hyderabad (HYD)</option>
-            </select>
+            <label>📍 Destination</label>
+            <input type="text" id="destination" placeholder="Enter city name">
         </div>
 
         <div class="field">
-            <label>To</label>
-            <select id="to">
-                <option value="Delhi">Delhi (DEL)</option>
-                <option value="Mumbai">Mumbai (BOM)</option>
-                <option value="Goa">Goa (GOI)</option>
-                <option value="Dubai">Dubai (DXB)</option>
-                <option value="Bangalore">Bangalore (BLR)</option>
-                <option value="Singapore">Singapore (SIN)</option>
-            </select>
+            <label>Check-in</label>
+            <input type="date" id="checkin">
         </div>
 
         <div class="field">
-            <label>Departure</label>
-            <input type="date" id="departure">
-        </div>
-
-        <div class="field" id="returnField" style="display:none">
-            <label>Return Date</label>
-            <input type="date" id="returnDate">
+            <label>Check-out</label>
+            <input type="date" id="checkout">
         </div>
 
         <div class="field">
-            <label>Passengers</label>
-            <select id="passengers">
-                <option value="1">1 Passenger</option>
-                <option value="2">2 Passengers</option>
-                <option value="3">3 Passengers</option>
-                <option value="4">4 Passengers</option>
-                <option value="5">5 Passengers</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label>Travel Class</label>
-            <select id="travelClass">
-                <option>Economy</option>
-                <option>Premium Economy</option>
-                <option>Business</option>
-                <option>First Class</option>
+            <label>Guests</label>
+            <select id="guests">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5">5 Guests</option>
+                <option value="6">6 Guests</option>
             </select>
         </div>
 
     </div>
 
-    <button class="search-btn" onclick="searchFlights()">
-        🔍 Search Flights
+    <button class="search-btn" onclick="searchHotels()">
+        🔍 Search Hotels
     </button>
+
 </section>
 
-<section id="results"></section>
+<section class="container" id="hotels">
 
-<section class="section" id="destinations">
-    <h2>Popular Destinations</h2>
+    <h2>Popular Hotels & Resorts</h2>
 
-    <div class="destinations">
+    <div class="hotels" id="hotelList"></div>
 
-        <div class="destination">
-            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700">
-            <div>
-                <h3>New York</h3>
-                <p>Explore the city that never sleeps.</p>
-            </div>
-        </div>
+</section>
 
-        <div class="destination">
-            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700">
-            <div>
-                <h3>Dubai</h3>
-                <p>Experience luxury and adventure.</p>
-            </div>
-        </div>
+<!-- Booking Modal -->
 
-        <div class="destination">
-            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=700">
-            <div>
-                <h3>Taj Mahal, India</h3>
-                <p>Discover India's beautiful heritage.</p>
-            </div>
-        </div>
+<div class="modal" id="bookingModal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2>Complete Your Booking</h2>
+
+        <div id="bookingDetails"></div>
+
+        <form id="bookingForm">
+
+            <label>Full Name</label>
+            <input type="text" id="customerName" placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="customerEmail" placeholder="Enter email" required>
+
+            <label>Room Type</label>
+            <select id="roomType" onchange="updatePrice()">
+                <option value="1">Standard Room</option>
+                <option value="1.5">Deluxe Room</option>
+                <option value="2">Luxury Suite</option>
+            </select>
+
+            <h3 id="totalPrice" style="margin:15px 0;color:#087fba"></h3>
+
+            <button class="confirm-btn" type="submit">
+                Confirm Booking
+            </button>
+
+        </form>
+
+        <div class="confirmation" id="confirmation"></div>
 
     </div>
-</section>
+
+</div>
 
 <footer id="footer">
-    <h3>✈ SkyWings Airlines</h3>
-    <p>Travel More. Explore More. Experience More.</p>
-    <p>© 2026 SkyWings. Demo flight booking website.</p>
+    <h2>🏨 StayEase</h2>
+    <p>Your comfort, our priority.</p>
+    <p>© 2026 StayEase Hotel Booking. Demo Website.</p>
 </footer>
 
 <script>
+
+const hotels = [
+{
+    name: "Taj Grand Palace",
+    city: "Mumbai",
+    location: "Marine Drive, Mumbai",
+    price: 6500,
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=800"
+},
+{
+    name: "Royal Heritage Resort",
+    city: "Goa",
+    location: "Calangute Beach, Goa",
+    price: 4500,
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800"
+},
+{
+    name: "Luxury Sky Hotel",
+    city: "Dubai",
+    location: "Downtown Dubai",
+    price: 9000,
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800"
+},
+{
+    name: "Mountain View Resort",
+    city: "Manali",
+    location: "Old Manali",
+    price: 3500,
+    rating: "★★★★☆",
+    image: "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?w=800"
+},
+{
+    name: "The Grand Delhi",
+    city: "Delhi",
+    location: "Connaught Place, Delhi",
+    price: 5500,
+    rating: "★★★★★",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800"
+},
+{
+    name: "Ocean View Hotel",
+    city: "Pune",
+    location: "Koregaon Park, Pune",
+    price: 4000,
+    rating: "★★★★☆",
+    image: "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800"
+}
+];
+
+let selectedHotel = null;
+let nights = 1;
+let selectedGuests = 2;
+
 const today = new Date().toISOString().split("T")[0];
 
-document.getElementById("departure").min = today;
-document.getElementById("returnDate").min = today;
+document.getElementById("checkin").min = today;
+document.getElementById("checkout").min = today;
 
-document.querySelectorAll('input[name="trip"]').forEach(radio => {
-    radio.addEventListener("change", function() {
-        document.getElementById("returnField").style.display =
-            this.value === "round" ? "block" : "none";
-    });
+document.getElementById("checkin").addEventListener("change", function() {
+    document.getElementById("checkout").min = this.value;
 });
 
-function searchFlights() {
+function displayHotels(list) {
 
-    const from = document.getElementById("from").value;
-    const to = document.getElementById("to").value;
-    const date = document.getElementById("departure").value;
-    const passengers = document.getElementById("passengers").value;
-    const travelClass = document.getElementById("travelClass").value;
-    const trip = document.querySelector('input[name="trip"]:checked').value;
-    const returnDate = document.getElementById("returnDate").value;
+    const hotelList = document.getElementById("hotelList");
 
-    if (from === to) {
-        alert("Departure and destination cannot be the same!");
+    if (list.length === 0) {
+        hotelList.innerHTML =
+        '<div class="no-results">No hotels found. Try another destination.</div>';
         return;
     }
 
-    if (!date) {
-        alert("Please select departure date!");
-        return;
-    }
-
-    if (date < today) {
-        alert("Please select a future date!");
-        return;
-    }
-
-    if (trip === "round" && (!returnDate || returnDate < date)) {
-        alert("Please select a valid return date!");
-        return;
-    }
-
-    const basePrice = 3500;
-    const classMultiplier = {
-        "Economy": 1,
-        "Premium Economy": 1.5,
-        "Business": 2.5,
-        "First Class": 4
-    };
-
-    const price = Math.round(
-        basePrice * classMultiplier[travelClass] * passengers
-    );
-
-    const airlines = [
-        {name:"IndiGo", time:"06:30 AM", duration:"2h 10m"},
-        {name:"Air India", time:"11:45 AM", duration:"2h 20m"},
-        {name:"Akasa Air", time:"05:20 PM", duration:"2h 15m"}
-    ];
-
-    let html = `
-        <div class="section">
-        <h2>Available Flights: ${from} → ${to}</h2>
-        <p>${date} | ${passengers} Passenger(s) | ${travelClass}</p>
-        ${trip === "round" ? "<p>Return: " + returnDate + "</p>" : ""}
-        </div>
-    `;
-
-    airlines.forEach((airline, index) => {
-        html += `
-            <div class="flight">
-                <div>
-                    <h3>✈ ${airline.name}</h3>
-                    <p>${from} → ${to}</p>
-                </div>
-                <div>
-                    <strong>${airline.time}</strong>
-                    <p>${airline.duration}</p>
-                </div>
-                <div>
-                    <div class="price">₹${(price + index * 700).toLocaleString("en-IN")}</div>
-                    <p>${travelClass}</p>
-                </div>
-                <button onclick="bookFlight('${airline.name}', ${price + index * 700})">
+    hotelList.innerHTML = list.map((hotel, index) => `
+        <div class="hotel-card">
+            <img src="${hotel.image}" alt="${hotel.name}">
+            <div class="hotel-info">
+                <h3>${hotel.name}</h3>
+                <div class="rating">${hotel.rating}</div>
+                <p class="location">📍 ${hotel.location}</p>
+                <p>Comfortable rooms • Free Wi-Fi • Breakfast</p>
+                <div class="price">₹${hotel.price.toLocaleString("en-IN")} <small>/ night</small></div>
+                <button class="book-btn" onclick="openBooking(${hotels.indexOf(hotel)})">
                     Book Now
                 </button>
             </div>
-        `;
-    });
+        </div>
+    `).join("");
+}
 
-    document.getElementById("results").innerHTML = html;
-    document.getElementById("results").scrollIntoView({
+function searchHotels() {
+
+    const destination = document.getElementById("destination").value.trim().toLowerCase();
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+
+    if (!checkin || !checkout) {
+        alert("Please select check-in and check-out dates.");
+        return;
+    }
+
+    if (checkin < today || checkout <= checkin) {
+        alert("Please select valid future dates.");
+        return;
+    }
+
+    selectedGuests = Number(document.getElementById("guests").value);
+
+    const filtered = hotels.filter(hotel =>
+        !destination ||
+        hotel.city.toLowerCase().includes(destination) ||
+        hotel.location.toLowerCase().includes(destination)
+    );
+
+    displayHotels(filtered);
+
+    document.getElementById("hotels").scrollIntoView({
         behavior: "smooth"
     });
 }
 
-function bookFlight(airline, price) {
-    alert(
-        "Demo Booking Successful!\\n" +
-        "Airline: " + airline +
-        "\\nPrice: ₹" + price +
-        "\\nThis is a frontend demo. No actual ticket has been booked."
-    );
+function openBooking(index) {
+
+    selectedHotel = hotels[index];
+
+    const checkin = document.getElementById("checkin").value;
+    const checkout = document.getElementById("checkout").value;
+
+    if (!checkin || !checkout || checkout <= checkin) {
+        alert("Please search with valid check-in and check-out dates first.");
+        return;
+    }
+
+    selectedGuests = Number(document.getElementById("guests").value);
+
+    const start = new Date(checkin + "T00:00:00");
+    const end = new Date(checkout + "T00:00:00");
+
+    nights = Math.round((end - start) / (1000 * 60 * 60 * 24));
+
+    document.getElementById("bookingDetails").innerHTML = `
+        <p><b>Hotel:</b> ${selectedHotel.name}</p>
+        <p><b>Location:</b> ${selectedHotel.location}</p>
+        <p><b>Stay:</b> ${nights} Night(s)</p>
+        <p><b>Guests:</b> ${selectedGuests}</p>
+        <hr style="margin:12px 0">
+    `;
+
+    document.getElementById("bookingForm").style.display = "block";
+    document.getElementById("confirmation").style.display = "none";
+    document.getElementById("roomType").value = "1";
+
+    updatePrice();
+
+    document.getElementById("bookingModal").style.display = "flex";
 }
+
+function updatePrice() {
+
+    if (!selectedHotel) return;
+
+    const multiplier = Number(document.getElementById("roomType").value);
+
+    const total = Math.round(
+        selectedHotel.price * nights * multiplier
+    );
+
+    document.getElementById("totalPrice").innerText =
+        "Total Amount: ₹" + total.toLocaleString("en-IN");
+}
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("customerName").value;
+    const email = document.getElementById("customerEmail").value;
+
+    const total = Math.round(
+        selectedHotel.price *
+        nights *
+        Number(document.getElementById("roomType").value)
+    );
+
+    const bookingID = "ST" + Math.floor(100000 + Math.random() * 900000);
+
+    document.getElementById("bookingForm").style.display = "none";
+
+    document.getElementById("confirmation").style.display = "block";
+
+    document.getElementById("confirmation").innerHTML = `
+        <h2>✅ Booking Confirmed!</h2>
+        <p>Thank you, ${name}!</p>
+        <p>Hotel: ${selectedHotel.name}</p>
+        <p>Booking ID: <b>${bookingID}</b></p>
+        <p>Email: ${email}</p>
+        <h3 style="margin-top:12px">Total: ₹${total.toLocaleString("en-IN")}</h3>
+        <p style="margin-top:10px">This is a demo confirmation, not a real hotel reservation or payment.</p>
+        <button class="book-btn" onclick="closeModal()">Close</button>
+    `;
+});
+
+function closeModal() {
+    document.getElementById("bookingModal").style.display = "none";
+}
+
+// Show all hotels initially
+displayHotels(hotels);
+
 </script>
 
 </body>
