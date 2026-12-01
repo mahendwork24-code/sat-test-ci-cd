@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ForeverMatch - Find Your Life Partner</title>
-    
+<title>SkyWings - Flight Booking</title>
 
 <style>
 * {
@@ -16,330 +15,208 @@
 }
 
 body {
-    background: #fff8fa;
-    color: #302432;
+    background: #f3f6fc;
+    color: #17243c;
 }
 
 header {
-    background: white;
+    background: #071d49;
+    color: white;
     padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 2px 12px #0001;
-    position: sticky;
-    top: 0;
-    z-index: 5;
 }
 
 .logo {
-    font-size: 27px;
+    font-size: 26px;
     font-weight: bold;
-    color: #e63871;
+    color: #55c7ff;
 }
 
 nav a {
-    text-decoration: none;
-    color: #44313c;
-    margin-left: 22px;
-    font-weight: 600;
-}
-
-nav a:hover {
-    color: #e63871;
-}
-
-.login-btn {
-    background: #e63871;
     color: white;
-    border: none;
-    padding: 12px 22px;
-    border-radius: 25px;
-    cursor: pointer;
+    text-decoration: none;
+    margin-left: 25px;
 }
 
 .hero {
-    min-height: 440px;
-    padding: 85px 8%;
+    min-height: 410px;
+    padding: 65px 8%;
     color: white;
     background:
-    linear-gradient(90deg, #3b102be0, #3b102b44),
-    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1600")
+    linear-gradient(90deg, rgba(0,15,45,.85), rgba(0,0,0,.15)),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600")
     center/cover;
 }
 
 .hero h1 {
-    font-size: 48px;
-    max-width: 600px;
-    margin-bottom: 20px;
+    font-size: 45px;
+    margin-bottom: 15px;
 }
 
 .hero p {
-    font-size: 19px;
-    margin-bottom: 30px;
+    font-size: 18px;
 }
 
-.hero button {
-    background: #ffcc73;
-    border: none;
-    color: #421d32;
-    padding: 15px 30px;
-    border-radius: 30px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.search-box {
+.booking {
     background: white;
-    width: 86%;
-    margin: -45px auto 50px;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 5px 25px #0002;
+    width: 84%;
+    margin: -65px auto 40px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px #0002;
     position: relative;
 }
 
-.search-grid {
+.tabs {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.tabs label {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.fields {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 15px;
 }
 
 .field label {
     display: block;
+    font-weight: bold;
     margin-bottom: 9px;
     font-size: 14px;
-    font-weight: bold;
 }
 
 .field input, .field select {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #e0d5dc;
+    padding: 14px;
+    border: 1px solid #d5dce8;
     border-radius: 7px;
-    background: white;
     outline: none;
+    background: white;
 }
 
 .search-btn {
-    background: #e63871;
+    background: #087cf0;
     color: white;
     border: none;
-    padding: 15px;
-    width: 100%;
-    margin-top: 20px;
+    padding: 16px 35px;
     border-radius: 7px;
     font-size: 16px;
     cursor: pointer;
+    margin-top: 22px;
 }
 
-.container {
-    padding: 20px 8% 60px;
+.search-btn:hover {
+    background: #005ac0;
 }
 
-.heading {
-    text-align: center;
-    margin-bottom: 30px;
+.section {
+    padding: 25px 8% 55px;
 }
 
-.heading h2 {
-    font-size: 30px;
-    margin-bottom: 10px;
-    color: #52253e;
+.section h2 {
+    margin-bottom: 25px;
+    font-size: 27px;
 }
 
-.heading p {
-    color: #8a7582;
-}
-
-.profiles {
+.destinations {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 22px;
 }
 
-.profile-card {
+.destination {
     background: white;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 18px #0001;
-    transition: .3s;
+    box-shadow: 0 4px 15px #0001;
 }
 
-.profile-card:hover {
-    transform: translateY(-5px);
-}
-
-.profile-card img {
+.destination img {
     width: 100%;
-    height: 260px;
+    height: 190px;
     object-fit: cover;
 }
 
-.profile-info {
-    padding: 20px;
+.destination div {
+    padding: 18px;
 }
 
-.profile-info h3 {
-    color: #c52f66;
-    margin-bottom: 10px;
-}
-
-.profile-info p {
-    color: #716570;
-    margin: 8px 0;
-    font-size: 14px;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.actions button {
-    flex: 1;
-    padding: 11px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.view-btn {
-    background: #fce1eb;
-    color: #b51e59;
-}
-
-.interest-btn {
-    background: #e63871;
-    color: white;
-}
-
-.shortlist-btn {
-    background: #fff0d7;
-    color: #8d5d13;
-}
-
-.empty {
-    background: white;
-    text-align: center;
-    padding: 40px;
-    border-radius: 10px;
-    grid-column: 1/-1;
-}
-
-.features {
-    background: #fff0f5;
-    padding: 55px 8%;
-    text-align: center;
-}
-
-.feature-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 30px;
-}
-
-.feature {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-}
-
-.feature h3 {
-    margin: 15px 0;
-    color: #c52f66;
-}
-
-footer {
-    background: #421d32;
-    color: white;
-    text-align: center;
-    padding: 35px;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #0009;
-    z-index: 20;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-}
-
-.modal-content {
-    background: white;
-    width: 430px;
-    max-width: 100%;
-    max-height: 90vh;
-    overflow-y: auto;
-    padding: 28px;
-    border-radius: 14px;
-}
-
-.modal-content h2 {
-    color: #c52f66;
-    margin-bottom: 20px;
-}
-
-.modal-content input,
-.modal-content select {
-    width: 100%;
-    padding: 13px;
-    margin: 8px 0 15px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-}
-
-.modal-content label {
-    font-size: 14px;
-    font-weight: bold;
-}
-
-.modal-content button {
-    width: 100%;
-    padding: 13px;
-    background: #e63871;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
+.destination p {
+    color: #68758b;
     margin-top: 8px;
 }
 
-.close {
-    float: right;
-    font-size: 25px;
+#results {
+    padding: 20px 8% 50px;
+}
+
+.flight {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 12px #0001;
+    gap: 15px;
+}
+
+.flight button {
+    background: #087cf0;
+    color: white;
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 6px;
     cursor: pointer;
 }
 
-@media(max-width:850px) {
-    .profiles {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .search-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.price {
+    color: #087cf0;
+    font-size: 22px;
+    font-weight: bold;
 }
 
-@media(max-width:550px) {
+footer {
+    background: #071d49;
+    color: white;
+    text-align: center;
+    padding: 28px;
+}
+
+@media(max-width: 750px) {
     header {
         flex-direction: column;
         gap: 15px;
     }
+
     nav a {
-        margin: 0 5px;
-        font-size: 13px;
+        margin: 0 7px;
     }
+
     .hero h1 {
         font-size: 32px;
     }
-    .profiles, .feature-grid, .search-grid {
+
+    .fields, .destinations {
         grid-template-columns: 1fr;
+    }
+
+    .booking {
+        width: 94%;
+        padding: 20px;
+    }
+
+    .flight {
+        flex-wrap: wrap;
     }
 }
 </style>
@@ -348,386 +225,235 @@ footer {
 <body>
 
 <header>
-    <div class="logo">❤️ ForeverMatch</div>
-
+    <div class="logo">✈ SkyWings</div>
     <nav>
         <a href="#">Home</a>
-        <a href="#profiles">Matches</a>
-        <a href="#features">About</a>
-        <button class="login-btn" onclick="openLogin()">Login / Register</button>
+        <a href="#booking">Book Flight</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#footer">Contact</a>
     </nav>
 </header>
 
 <section class="hero">
-    <h1>Find Your Perfect Life Partner</h1>
-    <p>Beautiful relationships begin with the right connection.</p>
+    <h1>Explore The World With Us</h1>
+    <p>Discover amazing destinations and book your next adventure.</p>
+</section>
 
-    <button onclick="document.getElementById('search').scrollIntoView({behavior:'smooth'})">
-        Find Your Match ❤️
+<section class="booking" id="booking">
+
+    <div class="tabs">
+        <label><input type="radio" name="trip" value="oneway" checked> One Way</label>
+        <label><input type="radio" name="trip" value="round"> Round Trip</label>
+    </div>
+
+    <div class="fields">
+
+        <div class="field">
+            <label>From</label>
+            <select id="from">
+                <option value="Mumbai">Mumbai (BOM)</option>
+                <option value="Delhi">Delhi (DEL)</option>
+                <option value="Bangalore">Bangalore (BLR)</option>
+                <option value="Pune">Pune (PNQ)</option>
+                <option value="Hyderabad">Hyderabad (HYD)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>To</label>
+            <select id="to">
+                <option value="Delhi">Delhi (DEL)</option>
+                <option value="Mumbai">Mumbai (BOM)</option>
+                <option value="Goa">Goa (GOI)</option>
+                <option value="Dubai">Dubai (DXB)</option>
+                <option value="Bangalore">Bangalore (BLR)</option>
+                <option value="Singapore">Singapore (SIN)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Departure</label>
+            <input type="date" id="departure">
+        </div>
+
+        <div class="field" id="returnField" style="display:none">
+            <label>Return Date</label>
+            <input type="date" id="returnDate">
+        </div>
+
+        <div class="field">
+            <label>Passengers</label>
+            <select id="passengers">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+                <option value="5">5 Passengers</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Travel Class</label>
+            <select id="travelClass">
+                <option>Economy</option>
+                <option>Premium Economy</option>
+                <option>Business</option>
+                <option>First Class</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button class="search-btn" onclick="searchFlights()">
+        🔍 Search Flights
     </button>
 </section>
 
-<section class="search-box" id="search">
+<section id="results"></section>
 
-    <div class="search-grid">
+<section class="section" id="destinations">
+    <h2>Popular Destinations</h2>
 
-        <div class="field">
-            <label>Looking For</label>
-            <select id="gender">
-                <option value="All">Everyone</option>
-                <option value="Bride">Bride</option>
-                <option value="Groom">Groom</option>
-            </select>
+    <div class="destinations">
+
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700">
+            <div>
+                <h3>New York</h3>
+                <p>Explore the city that never sleeps.</p>
+            </div>
         </div>
 
-        <div class="field">
-            <label>Age</label>
-            <select id="age">
-                <option value="All">Any Age</option>
-                <option value="21-25">21 - 25</option>
-                <option value="26-30">26 - 30</option>
-                <option value="31-35">31 - 35</option>
-            </select>
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700">
+            <div>
+                <h3>Dubai</h3>
+                <p>Experience luxury and adventure.</p>
+            </div>
         </div>
 
-        <div class="field">
-            <label>Religion</label>
-            <select id="religion">
-                <option value="All">Any Religion</option>
-                <option>Hindu</option>
-                <option>Muslim</option>
-                <option>Christian</option>
-                <option>Sikh</option>
-                <option>Jain</option>
-            </select>
-        </div>
-
-        <div class="field">
-            <label>City</label>
-            <input type="text" id="city" placeholder="Enter city">
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=700">
+            <div>
+                <h3>Taj Mahal, India</h3>
+                <p>Discover India's beautiful heritage.</p>
+            </div>
         </div>
 
     </div>
-
-    <button class="search-btn" onclick="searchProfiles()">
-        🔍 Search Matches
-    </button>
-
 </section>
 
-<section class="container" id="profiles">
-
-    <div class="heading">
-        <h2>Featured Profiles ❤️</h2>
-        <p>Discover genuine connections and find your perfect match.</p>
-    </div>
-
-    <div class="profiles" id="profileList"></div>
-
-</section>
-
-<section class="features" id="features">
-
-    <div class="heading">
-        <h2>Why Choose ForeverMatch?</h2>
-        <p>Making your journey towards a beautiful relationship easier.</p>
-    </div>
-
-    <div class="feature-grid">
-
-        <div class="feature">
-            <h1>💑</h1>
-            <h3>Verified Profiles</h3>
-            <p>Profile verification can help build trust and confidence.</p>
-        </div>
-
-        <div class="feature">
-            <h1>🔍</h1>
-            <h3>Smart Matching</h3>
-            <p>Find profiles based on your preferences.</p>
-        </div>
-
-        <div class="feature">
-            <h1>🔒</h1>
-            <h3>Privacy First</h3>
-            <p>Designed with privacy and secure connections in mind.</p>
-        </div>
-
-    </div>
-
-</section>
-
-<footer>
-    <h2>❤️ ForeverMatch</h2>
-    <p>Made for beautiful beginnings.</p>
-    <p>© 2026 ForeverMatch. Demo matrimonial website.</p>
+<footer id="footer">
+    <h3>✈ SkyWings Airlines</h3>
+    <p>Travel More. Explore More. Experience More.</p>
+    <p>© 2026 SkyWings. Demo flight booking website.</p>
 </footer>
 
-<!-- Profile Modal -->
-
-<div class="modal" id="profileModal">
-    <div class="modal-content">
-        <span class="close" onclick="closeModal('profileModal')">×</span>
-        <div id="profileDetails"></div>
-    </div>
-</div>
-
-<!-- Login Modal -->
-
-<div class="modal" id="loginModal">
-    <div class="modal-content">
-        <span class="close" onclick="closeModal('loginModal')">×</span>
-
-        <h2>Welcome to ForeverMatch ❤️</h2>
-
-        <form id="registerForm">
-
-            <label>Full Name</label>
-            <input id="userName" required placeholder="Enter your name">
-
-            <label>Email</label>
-            <input type="email" id="userEmail" required placeholder="Enter email">
-
-            <label>Password</label>
-            <input type="password" id="userPassword" minlength="6" required placeholder="Create password">
-
-            <label>Looking For</label>
-            <select id="userGender">
-                <option>Bride</option>
-                <option>Groom</option>
-            </select>
-
-            <button type="submit">Create Account</button>
-
-        </form>
-    </div>
-</div>
-
 <script>
+const today = new Date().toISOString().split("T")[0];
 
-// Demo profiles with fictional names and sample photos
+document.getElementById("departure").min = today;
+document.getElementById("returnDate").min = today;
 
-const profiles = [
-{
-id:1,
-name:"Priya Sharma",
-gender:"Bride",
-age:25,
-city:"Mumbai",
-religion:"Hindu",
-education:"MBA",
-profession:"Marketing Manager",
-image:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
-},
-{
-id:2,
-name:"Rahul Mehta",
-gender:"Groom",
-age:28,
-city:"Pune",
-religion:"Hindu",
-education:"B.Tech",
-profession:"Software Engineer",
-image:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"
-},
-{
-id:3,
-name:"Ananya Patel",
-gender:"Bride",
-age:24,
-city:"Ahmedabad",
-religion:"Jain",
-education:"M.Com",
-profession:"Chartered Accountant",
-image:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600"
-},
-{
-id:4,
-name:"Arjun Desai",
-gender:"Groom",
-age:30,
-city:"Mumbai",
-religion:"Hindu",
-education:"MBA",
-profession:"Business Analyst",
-image:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600"
-},
-{
-id:5,
-name:"Sara Khan",
-gender:"Bride",
-age:27,
-city:"Hyderabad",
-religion:"Muslim",
-education:"M.Sc",
-profession:"Doctor",
-image:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600"
-},
-{
-id:6,
-name:"David Thomas",
-gender:"Groom",
-age:29,
-city:"Bangalore",
-religion:"Christian",
-education:"B.E",
-profession:"DevOps Engineer",
-image:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
-}
-];
-
-let shortlisted = [];
-let interests = [];
-
-function displayProfiles(list) {
-
-const container = document.getElementById("profileList");
-
-if(list.length === 0) {
-container.innerHTML = '<div class="empty">No matching profiles found. Try changing your search.</div>';
-return;
-}
-
-container.innerHTML = list.map(p => `
-<div class="profile-card">
-
-<img src="${p.image}" alt="Sample profile">
-
-<div class="profile-info">
-
-<h3>${p.name}</h3>
-
-<p>🎂 ${p.age} Years | ${p.gender}</p>
-<p>📍 ${p.city}</p>
-<p>🛕 ${p.religion}</p>
-<p>🎓 ${p.education}</p>
-<p>💼 ${p.profession}</p>
-
-<div class="actions">
-
-<button class="view-btn" onclick="viewProfile(${p.id})">
-View
-</button>
-
-<button class="interest-btn" onclick="sendInterest(${p.id})">
-Interest
-</button>
-
-<button class="shortlist-btn" onclick="shortlist(${p.id})">
-${shortlisted.includes(p.id) ? "♥" : "♡"}
-</button>
-
-</div>
-</div>
-</div>
-`).join("");
-
-}
-
-function searchProfiles() {
-
-const gender = document.getElementById("gender").value;
-const age = document.getElementById("age").value;
-const religion = document.getElementById("religion").value;
-const city = document.getElementById("city").value.trim().toLowerCase();
-
-const filtered = profiles.filter(p => {
-
-let genderMatch = gender === "All" || p.gender === gender;
-
-let ageMatch = age === "All" ||
-(age === "21-25" && p.age >= 21 && p.age <= 25) ||
-(age === "26-30" && p.age >= 26 && p.age <= 30) ||
-(age === "31-35" && p.age >= 31 && p.age <= 35);
-
-let religionMatch = religion === "All" || p.religion === religion;
-
-let cityMatch = !city || p.city.toLowerCase().includes(city);
-
-return genderMatch && ageMatch && religionMatch && cityMatch;
-
+document.querySelectorAll('input[name="trip"]').forEach(radio => {
+    radio.addEventListener("change", function() {
+        document.getElementById("returnField").style.display =
+            this.value === "round" ? "block" : "none";
+    });
 });
 
-displayProfiles(filtered);
+function searchFlights() {
 
-document.getElementById("profiles").scrollIntoView({behavior:"smooth"});
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+    const date = document.getElementById("departure").value;
+    const passengers = document.getElementById("passengers").value;
+    const travelClass = document.getElementById("travelClass").value;
+    const trip = document.querySelector('input[name="trip"]:checked').value;
+    const returnDate = document.getElementById("returnDate").value;
 
+    if (from === to) {
+        alert("Departure and destination cannot be the same!");
+        return;
+    }
+
+    if (!date) {
+        alert("Please select departure date!");
+        return;
+    }
+
+    if (date < today) {
+        alert("Please select a future date!");
+        return;
+    }
+
+    if (trip === "round" && (!returnDate || returnDate < date)) {
+        alert("Please select a valid return date!");
+        return;
+    }
+
+    const basePrice = 3500;
+    const classMultiplier = {
+        "Economy": 1,
+        "Premium Economy": 1.5,
+        "Business": 2.5,
+        "First Class": 4
+    };
+
+    const price = Math.round(
+        basePrice * classMultiplier[travelClass] * passengers
+    );
+
+    const airlines = [
+        {name:"IndiGo", time:"06:30 AM", duration:"2h 10m"},
+        {name:"Air India", time:"11:45 AM", duration:"2h 20m"},
+        {name:"Akasa Air", time:"05:20 PM", duration:"2h 15m"}
+    ];
+
+    let html = `
+        <div class="section">
+        <h2>Available Flights: ${from} → ${to}</h2>
+        <p>${date} | ${passengers} Passenger(s) | ${travelClass}</p>
+        ${trip === "round" ? "<p>Return: " + returnDate + "</p>" : ""}
+        </div>
+    `;
+
+    airlines.forEach((airline, index) => {
+        html += `
+            <div class="flight">
+                <div>
+                    <h3>✈ ${airline.name}</h3>
+                    <p>${from} → ${to}</p>
+                </div>
+                <div>
+                    <strong>${airline.time}</strong>
+                    <p>${airline.duration}</p>
+                </div>
+                <div>
+                    <div class="price">₹${(price + index * 700).toLocaleString("en-IN")}</div>
+                    <p>${travelClass}</p>
+                </div>
+                <button onclick="bookFlight('${airline.name}', ${price + index * 700})">
+                    Book Now
+                </button>
+            </div>
+        `;
+    });
+
+    document.getElementById("results").innerHTML = html;
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-function viewProfile(id) {
-
-const p = profiles.find(x => x.id === id);
-
-document.getElementById("profileDetails").innerHTML = `
-<img src="${p.image}" style="width:100%;height:230px;object-fit:cover;border-radius:10px">
-<h2 style="margin-top:15px">${p.name}</h2>
-<p>Age: ${p.age}</p>
-<p>Profile: ${p.gender}</p>
-<p>City: ${p.city}</p>
-<p>Religion: ${p.religion}</p>
-<p>Education: ${p.education}</p>
-<p>Profession: ${p.profession}</p>
-<button onclick="sendInterest(${p.id});closeModal('profileModal')">
-Send Interest ❤️
-</button>
-`;
-
-document.getElementById("profileModal").style.display = "flex";
-
+function bookFlight(airline, price) {
+    alert(
+        "Demo Booking Successful!\\n" +
+        "Airline: " + airline +
+        "\\nPrice: ₹" + price +
+        "\\nThis is a frontend demo. No actual ticket has been booked."
+    );
 }
-
-function sendInterest(id) {
-
-if(!interests.includes(id)) {
-interests.push(id);
-alert("❤️ Interest sent successfully! (Demo)");
-} else {
-alert("You have already sent interest to this profile.");
-}
-
-}
-
-function shortlist(id) {
-
-if(shortlisted.includes(id)) {
-shortlisted = shortlisted.filter(x => x !== id);
-} else {
-shortlisted.push(id);
-}
-
-searchProfiles();
-
-if(document.getElementById("city").value === "" &&
-document.getElementById("gender").value === "All") {
-displayProfiles(profiles);
-}
-
-}
-
-function openLogin() {
-document.getElementById("loginModal").style.display = "flex";
-}
-
-function closeModal(id) {
-document.getElementById(id).style.display = "none";
-}
-
-document.getElementById("registerForm").addEventListener("submit",function(e) {
-
-e.preventDefault();
-
-const name = document.getElementById("userName").value;
-
-alert("Welcome " + name + "! Demo registration successful.");
-
-this.reset();
-closeModal("loginModal");
-
-});
-
-// Initial profile display
-displayProfiles(profiles);
-
 </script>
 
 </body>
