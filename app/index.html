@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ShopEase | Online Shopping</title>
+<title>SkyWings - Flight Booking</title>
 
 <style>
 * {
@@ -15,229 +15,208 @@
 }
 
 body {
-    background: #f4f5fa;
-    color: #222;
+    background: #f3f6fc;
+    color: #17243c;
 }
 
 header {
-    background: #17152d;
+    background: #071d49;
     color: white;
-    padding: 18px 6%;
+    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
 }
 
 .logo {
-    font-size: 28px;
+    font-size: 26px;
     font-weight: bold;
-    color: #ffbd59;
+    color: #55c7ff;
 }
 
-.search {
-    width: 300px;
-    padding: 12px;
-    border: none;
-    border-radius: 6px;
-    outline: none;
-}
-
-.cart-btn {
-    background: #ffbd59;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
 }
 
 .hero {
-    background: linear-gradient(120deg, #28234f, #7560bb);
+    min-height: 410px;
+    padding: 65px 8%;
     color: white;
-    text-align: center;
-    padding: 85px 20px;
+    background:
+    linear-gradient(90deg, rgba(0,15,45,.85), rgba(0,0,0,.15)),
+    url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600")
+    center/cover;
 }
 
 .hero h1 {
-    font-size: 42px;
+    font-size: 45px;
     margin-bottom: 15px;
 }
 
 .hero p {
     font-size: 18px;
+}
+
+.booking {
+    background: white;
+    width: 84%;
+    margin: -65px auto 40px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px #0002;
+    position: relative;
+}
+
+.tabs {
+    display: flex;
+    gap: 25px;
     margin-bottom: 25px;
 }
 
-.hero button {
-    background: #ffbd59;
-    padding: 14px 30px;
-    border: none;
-    border-radius: 6px;
+.tabs label {
+    cursor: pointer;
     font-weight: bold;
-    cursor: pointer;
 }
 
-.container {
-    padding: 45px 7%;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 30px;
-    margin-bottom: 30px;
-}
-
-.filters {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-bottom: 35px;
-}
-
-.filters button {
-    padding: 11px 22px;
-    border: 1px solid #6251a4;
-    border-radius: 25px;
-    background: white;
-    cursor: pointer;
-}
-
-.filters button.active,
-.filters button:hover {
-    background: #6251a4;
-    color: white;
-}
-
-.products {
+.fields {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
 
-.product {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px #00000015;
-    transition: 0.3s;
-}
-
-.product:hover {
-    transform: translateY(-7px);
-}
-
-.product img {
-    width: 100%;
-    height: 230px;
-    object-fit: cover;
+.field label {
     display: block;
-    background: #eee;
-}
-
-.product-info {
-    padding: 18px;
-}
-
-.product-info h3 {
-    margin-bottom: 10px;
-}
-
-.category {
-    color: #777;
+    font-weight: bold;
+    margin-bottom: 9px;
     font-size: 14px;
 }
 
-.price {
-    color: #6251a4;
-    font-size: 21px;
-    font-weight: bold;
-    margin: 15px 0;
+.field input, .field select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5dce8;
+    border-radius: 7px;
+    outline: none;
+    background: white;
 }
 
-.product-info button {
-    width: 100%;
-    padding: 12px;
-    background: #6251a4;
+.search-btn {
+    background: #087cf0;
     color: white;
     border: none;
-    border-radius: 6px;
+    padding: 16px 35px;
+    border-radius: 7px;
+    font-size: 16px;
     cursor: pointer;
+    margin-top: 22px;
 }
 
-.product-info button:hover {
-    background: #28234f;
+.search-btn:hover {
+    background: #005ac0;
 }
 
-.cart {
+.section {
+    padding: 25px 8% 55px;
+}
+
+.section h2 {
+    margin-bottom: 25px;
+    font-size: 27px;
+}
+
+.destinations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.destination {
     background: white;
-    padding: 25px;
-    margin-top: 45px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px #00000012;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #0001;
 }
 
-.cart h2 {
-    margin-bottom: 20px;
+.destination img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
 }
 
-.cart-item {
+.destination div {
+    padding: 18px;
+}
+
+.destination p {
+    color: #68758b;
+    margin-top: 8px;
+}
+
+#results {
+    padding: 20px 8% 50px;
+}
+
+.flight {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    margin-bottom: 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    padding: 15px 0;
-    border-bottom: 1px solid #ddd;
-    flex-wrap: wrap;
+    box-shadow: 0 3px 12px #0001;
+    gap: 15px;
 }
 
-.cart-item button {
-    padding: 5px 11px;
-    cursor: pointer;
-}
-
-.total {
-    text-align: right;
-    font-size: 23px;
-    font-weight: bold;
-    margin-top: 25px;
-}
-
-.checkout {
-    background: #ffbd59;
-    padding: 13px 25px;
-    border: none;
+.flight button {
+    background: #087cf0;
+    color: white;
+    border: 0;
+    padding: 12px 22px;
     border-radius: 6px;
-    margin-top: 18px;
     cursor: pointer;
+}
+
+.price {
+    color: #087cf0;
+    font-size: 22px;
     font-weight: bold;
 }
 
 footer {
-    background: #17152d;
+    background: #071d49;
     color: white;
     text-align: center;
-    padding: 30px;
-    margin-top: 45px;
+    padding: 28px;
 }
 
-@media(max-width:600px) {
+@media(max-width: 750px) {
     header {
-        justify-content: center;
+        flex-direction: column;
+        gap: 15px;
     }
 
-    .search {
-        width: 100%;
+    nav a {
+        margin: 0 7px;
     }
 
     .hero h1 {
-        font-size: 30px;
+        font-size: 32px;
     }
 
-    .container {
-        padding: 30px 5%;
+    .fields, .destinations {
+        grid-template-columns: 1fr;
+    }
+
+    .booking {
+        width: 94%;
+        padding: 20px;
+    }
+
+    .flight {
+        flex-wrap: wrap;
     }
 }
 </style>
@@ -246,288 +225,236 @@ footer {
 <body>
 
 <header>
-    <div class="logo">ShopEase.</div>
-
-    <input
-        type="text"
-        class="search"
-        id="search"
-        placeholder="Search products..."
-        oninput="displayProducts()"
-    >
-
-    <button class="cart-btn"
-    onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
-        🛒 Cart (<span id="cartCount">0</span>)
-    </button>
+    <div class="logo">✈ SkyWings</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#booking">Book Flight</a>
+        <a href="#destinations">Destinations</a>
+        <a href="#footer">Contact</a>
+    </nav>
 </header>
 
 <section class="hero">
-    <h1>Discover Your Style</h1>
-    <p>Explore premium products at amazing prices.</p>
+    <h1>Explore The World With Us</h1>
+    <p>Discover amazing destinations and book your next adventure.</p>
+</section>
 
-    <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
-        Shop Now
+<section class="booking" id="booking">
+
+    <div class="tabs">
+        <label><input type="radio" name="trip" value="oneway" checked> One Way</label>
+        <label><input type="radio" name="trip" value="round"> Round Trip</label>
+    </div>
+
+    <div class="fields">
+
+        <div class="field">
+            <label>From</label>
+            <select id="from">
+                <option value="Mumbai">Mumbai (BOM)</option>
+                <option value="Delhi">Delhi (DEL)</option>
+                <option value="Bangalore">Bangalore (BLR)</option>
+                <option value="Pune">Pune (PNQ)</option>
+                <option value="Hyderabad">Hyderabad (HYD)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>To</label>
+            <select id="to">
+                <option value="Delhi">Delhi (DEL)</option>
+                <option value="Mumbai">Mumbai (BOM)</option>
+                <option value="Goa">Goa (GOI)</option>
+                <option value="Dubai">Dubai (DXB)</option>
+                <option value="Bangalore">Bangalore (BLR)</option>
+                <option value="Singapore">Singapore (SIN)</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Departure</label>
+            <input type="date" id="departure">
+        </div>
+
+        <div class="field" id="returnField" style="display:none">
+            <label>Return Date</label>
+            <input type="date" id="returnDate">
+        </div>
+
+        <div class="field">
+            <label>Passengers</label>
+            <select id="passengers">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+                <option value="5">5 Passengers</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label>Travel Class</label>
+            <select id="travelClass">
+                <option>Economy</option>
+                <option>Premium Economy</option>
+                <option>Business</option>
+                <option>First Class</option>
+            </select>
+        </div>
+
+    </div>
+
+    <button class="search-btn" onclick="searchFlights()">
+        🔍 Search Flights
     </button>
 </section>
 
-<div class="container" id="shop">
+<section id="results"></section>
 
-    <h2 class="section-title">Our Products</h2>
+<section class="section" id="destinations">
+    <h2>Popular Destinations</h2>
 
-    <div class="filters">
-        <button class="active" onclick="filterProducts('All',this)">All</button>
-        <button onclick="filterProducts('Fashion',this)">Fashion</button>
-        <button onclick="filterProducts('Electronics',this)">Electronics</button>
-        <button onclick="filterProducts('Shoes',this)">Shoes</button>
-        <button onclick="filterProducts('Accessories',this)">Accessories</button>
-    </div>
+    <div class="destinations">
 
-    <div class="products" id="products"></div>
-
-    <div class="cart" id="cart">
-        <h2>🛒 Shopping Cart</h2>
-
-        <div id="cartItems">Your cart is empty.</div>
-
-        <div class="total">
-            Total: ₹<span id="total">0</span>
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?w=700">
+            <div>
+                <h3>New York</h3>
+                <p>Explore the city that never sleeps.</p>
+            </div>
         </div>
 
-        <button class="checkout" onclick="checkout()">
-            Proceed to Checkout
-        </button>
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700">
+            <div>
+                <h3>Dubai</h3>
+                <p>Experience luxury and adventure.</p>
+            </div>
+        </div>
+
+        <div class="destination">
+            <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=700">
+            <div>
+                <h3>Taj Mahal, India</h3>
+                <p>Discover India's beautiful heritage.</p>
+            </div>
+        </div>
+
     </div>
+</section>
 
-</div>
-
-<footer>
-    <h3>ShopEase Online Store</h3>
-    <p>Quality Products | Best Prices | Easy Shopping</p>
-    <br>
-    <p>© 2026 ShopEase. All Rights Reserved.</p>
+<footer id="footer">
+    <h3>✈ SkyWings Airlines</h3>
+    <p>Travel More. Explore More. Experience More.</p>
+    <p>© 2026 SkyWings. Demo flight booking website.</p>
 </footer>
 
 <script>
+const today = new Date().toISOString().split("T")[0];
 
-// PRODUCT DATABASE
+document.getElementById("departure").min = today;
+document.getElementById("returnDate").min = today;
 
-const products = [
-
-{
-id:1,
-name:"Premium T-Shirt",
-category:"Fashion",
-price:599,
-image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:2,
-name:"Wireless Headphones",
-category:"Electronics",
-price:1499,
-image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:3,
-name:"Running Shoes",
-category:"Shoes",
-price:1999,
-image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:4,
-name:"Smart Watch",
-category:"Electronics",
-price:2499,
-image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:5,
-name:"Stylish Sunglasses",
-category:"Accessories",
-price:799,
-image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80"
-},
-
-{
-id:6,
-name:"Casual Jacket",
-category:"Fashion",
-price:1799,
-image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=600&q=80"
-}
-
-];
-
-let cart = [];
-let currentCategory = "All";
-
-// DISPLAY PRODUCTS
-
-function displayProducts() {
-
-let search = document.getElementById("search").value.toLowerCase();
-
-let filtered = products.filter(p =>
-
-(currentCategory === "All" || p.category === currentCategory) &&
-p.name.toLowerCase().includes(search)
-
-);
-
-document.getElementById("products").innerHTML =
-filtered.length ? filtered.map(p => `
-
-<div class="product">
-
-<img
-src="${p.image}"
-alt="${p.name}"
-onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Image+Unavailable';"
->
-
-<div class="product-info">
-
-<h3>${p.name}</h3>
-
-<p class="category">${p.category}</p>
-
-<div class="price">₹${p.price}</div>
-
-<button onclick="addToCart(${p.id})">
-Add to Cart 🛒
-</button>
-
-</div>
-</div>
-
-`).join("") : "<p>No products found.</p>";
-
-}
-
-// CATEGORY FILTER
-
-function filterProducts(category,btn) {
-
-currentCategory = category;
-
-document.querySelectorAll(".filters button")
-.forEach(b => b.classList.remove("active"));
-
-btn.classList.add("active");
-
-displayProducts();
-
-}
-
-// ADD TO CART
-
-function addToCart(id) {
-
-let item = cart.find(p => p.id === id);
-
-if(item) {
-item.quantity++;
-}
-else {
-let product = products.find(p => p.id === id);
-cart.push({...product,quantity:1});
-}
-
-updateCart();
-
-}
-
-// CHANGE QUANTITY
-
-function changeQuantity(id,change) {
-
-let item = cart.find(p => p.id === id);
-
-if(!item) return;
-
-item.quantity += change;
-
-if(item.quantity <= 0) {
-cart = cart.filter(p => p.id !== id);
-}
-
-updateCart();
-
-}
-
-// UPDATE CART
-
-function updateCart() {
-
-let cartHTML = "";
-let total = 0;
-let count = 0;
-
-cart.forEach(item => {
-
-total += item.price * item.quantity;
-count += item.quantity;
-
-cartHTML += `
-
-<div class="cart-item">
-
-<span>${item.name}</span>
-
-<span>
-<button onclick="changeQuantity(${item.id},-1)">−</button>
-
-${item.quantity}
-
-<button onclick="changeQuantity(${item.id},1)">+</button>
-</span>
-
-<strong>₹${item.price * item.quantity}</strong>
-
-</div>
-
-`;
-
+document.querySelectorAll('input[name="trip"]').forEach(radio => {
+    radio.addEventListener("change", function() {
+        document.getElementById("returnField").style.display =
+            this.value === "round" ? "block" : "none";
+    });
 });
 
-document.getElementById("cartItems").innerHTML =
-cartHTML || "Your cart is empty.";
+function searchFlights() {
 
-document.getElementById("total").innerText = total;
+    const from = document.getElementById("from").value;
+    const to = document.getElementById("to").value;
+    const date = document.getElementById("departure").value;
+    const passengers = document.getElementById("passengers").value;
+    const travelClass = document.getElementById("travelClass").value;
+    const trip = document.querySelector('input[name="trip"]:checked').value;
+    const returnDate = document.getElementById("returnDate").value;
 
-document.getElementById("cartCount").innerText = count;
+    if (from === to) {
+        alert("Departure and destination cannot be the same!");
+        return;
+    }
 
+    if (!date) {
+        alert("Please select departure date!");
+        return;
+    }
+
+    if (date < today) {
+        alert("Please select a future date!");
+        return;
+    }
+
+    if (trip === "round" && (!returnDate || returnDate < date)) {
+        alert("Please select a valid return date!");
+        return;
+    }
+
+    const basePrice = 3500;
+    const classMultiplier = {
+        "Economy": 1,
+        "Premium Economy": 1.5,
+        "Business": 2.5,
+        "First Class": 4
+    };
+
+    const price = Math.round(
+        basePrice * classMultiplier[travelClass] * passengers
+    );
+
+    const airlines = [
+        {name:"IndiGo", time:"06:30 AM", duration:"2h 10m"},
+        {name:"Air India", time:"11:45 AM", duration:"2h 20m"},
+        {name:"Akasa Air", time:"05:20 PM", duration:"2h 15m"}
+    ];
+
+    let html = `
+        <div class="section">
+        <h2>Available Flights: ${from} → ${to}</h2>
+        <p>${date} | ${passengers} Passenger(s) | ${travelClass}</p>
+        ${trip === "round" ? "<p>Return: " + returnDate + "</p>" : ""}
+        </div>
+    `;
+
+    airlines.forEach((airline, index) => {
+        html += `
+            <div class="flight">
+                <div>
+                    <h3>✈ ${airline.name}</h3>
+                    <p>${from} → ${to}</p>
+                </div>
+                <div>
+                    <strong>${airline.time}</strong>
+                    <p>${airline.duration}</p>
+                </div>
+                <div>
+                    <div class="price">₹${(price + index * 700).toLocaleString("en-IN")}</div>
+                    <p>${travelClass}</p>
+                </div>
+                <button onclick="bookFlight('${airline.name}', ${price + index * 700})">
+                    Book Now
+                </button>
+            </div>
+        `;
+    });
+
+    document.getElementById("results").innerHTML = html;
+    document.getElementById("results").scrollIntoView({
+        behavior: "smooth"
+    });
 }
 
-// CHECKOUT
-
-function checkout() {
-
-if(cart.length === 0) {
-alert("Your shopping cart is empty!");
-return;
+function bookFlight(airline, price) {
+    alert(
+        "Demo Booking Successful!\\n" +
+        "Airline: " + airline +
+        "\\nPrice: ₹" + price +
+        "\\nThis is a frontend demo. No actual ticket has been booked."
+    );
 }
-
-alert("Thank you! Your demo order has been placed successfully.");
-
-cart = [];
-
-updateCart();
-
-}
-
-// INITIALIZE WEBSITE
-
-displayProducts();
-
 </script>
 
 </body>
 </html>
-
